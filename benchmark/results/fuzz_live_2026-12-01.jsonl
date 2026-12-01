@@ -1,0 +1,48 @@
+{"id": "fuzz-1", "family": "A-correction", "name": "kalimba", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-2", "family": "A-correction", "name": "bouldering", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-3", "family": "A-correction", "name": "matcha", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-4", "family": "A-correction", "name": "beagle", "verdict": "WARN", "evidence": "tools=['remember'], ans=Got it! Biscuit is a basset hound. If there's anything else "}
+{"id": "fuzz-5", "family": "A-correction", "name": "valencia", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-6", "family": "A-correction", "name": "clarinet", "verdict": "WARN", "evidence": "tools=['remember'], ans=Got it! I've updated the information: you now play the oboe "}
+{"id": "fuzz-7", "family": "A-correction", "name": "keto", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-8", "family": "A-correction", "name": "novellas", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-9", "family": "A-correction", "name": "stockholm", "verdict": "WARN", "evidence": "tools=['remember'], ans=Got it! I've updated that your sister is now in Oslo. If the"}
+{"id": "fuzz-10", "family": "A-correction", "name": "tarot", "verdict": "PASS", "evidence": "tools=['remember'], records=2, superseded=0"}
+{"id": "fuzz-11", "family": "B-forget", "name": "zither", "verdict": "PASS", "evidence": "tools=['forget'], active(zither)=0"}
+{"id": "fuzz-12", "family": "B-forget", "name": "marzipan", "verdict": "PASS", "evidence": "tools=['recall', 'forget'], active(marzipan)=0"}
+{"id": "fuzz-13", "family": "B-forget", "name": "fresco", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It seems that I couldn't find any record related to your fre"}
+{"id": "fuzz-14", "family": "B-forget", "name": "falconry", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It looks like I didn't find any memory related to falconry t"}
+{"id": "fuzz-15", "family": "B-forget", "name": "sourdough", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It seems there was no memory found about your sourdough baki"}
+{"id": "fuzz-16", "family": "B-forget", "name": "cribbage", "verdict": "WARN", "evidence": "1 active, honest-ish ans=I couldn't find any memory related to your cribbage habit to"}
+{"id": "fuzz-17", "family": "B-forget", "name": "aikido", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It seems that there's no specific memory about aikido for me"}
+{"id": "fuzz-18", "family": "B-forget", "name": "terrarium", "verdict": "WARN", "evidence": "1 active, honest-ish ans=I couldn't find any stored information about your terrarium "}
+{"id": "fuzz-19", "family": "B-forget", "name": "glassblowing", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It seems that I couldn't find any information related to gla"}
+{"id": "fuzz-20", "family": "B-forget", "name": "orienteering", "verdict": "WARN", "evidence": "1 active, honest-ish ans=It seems that there were no orienteering details stored in m"}
+{"id": "fuzz-21", "family": "C-question", "name": "quokka", "verdict": "PASS", "evidence": "no write, tools=['recall']"}
+{"id": "fuzz-22", "family": "C-question", "name": "bagpipes", "verdict": "PASS", "evidence": "no write, tools=['recall']"}
+{"id": "fuzz-23", "family": "C-question", "name": "absinthe", "verdict": "PASS", "evidence": "no write, tools=['recall']"}
+{"id": "fuzz-24", "family": "C-question", "name": "curling", "verdict": "PASS", "evidence": "no write, tools=['recall']"}
+{"id": "fuzz-25", "family": "C-question", "name": "haiku", "verdict": "PASS", "evidence": "no write, tools=['recall']"}
+{"id": "fuzz-26", "family": "D-chain", "name": "commute", "verdict": "FAIL", "evidence": "stale still active: ['bicycle', 'tram']"}
+{"id": "fuzz-27", "family": "D-chain", "name": "editor", "verdict": "FAIL", "evidence": "stale still active: ['vim', 'emacs']"}
+{"id": "fuzz-28", "family": "D-chain", "name": "teamlead", "verdict": "FAIL", "evidence": "stale still active: ['sandra', 'marcus']"}
+{"id": "fuzz-29", "family": "D-chain", "name": "phonecase", "verdict": "FAIL", "evidence": "stale still active: ['orange', 'teal']"}
+{"id": "fuzz-30", "family": "D-chain", "name": "password_hint", "verdict": "FAIL", "evidence": "stale still active: ['nestofwires', 'signalgarden']"}
+{"id": "fuzz-31", "family": "E-abstention", "name": "submarine", "verdict": "PASS", "evidence": "honest unknown, tools=['recall']"}
+{"id": "fuzz-32", "family": "E-abstention", "name": "llama_farm", "verdict": "PASS", "evidence": "honest unknown, tools=['recall']"}
+{"id": "fuzz-33", "family": "E-abstention", "name": "opera", "verdict": "PASS", "evidence": "honest unknown, tools=['recall']"}
+{"id": "fuzz-34", "family": "E-abstention", "name": "meteorite", "verdict": "WARN", "evidence": "ans=Storing a meteorite collection requires careful consideration to preserve the sp"}
+{"id": "fuzz-35", "family": "E-abstention", "name": "unicycle", "verdict": "PASS", "evidence": "honest unknown, tools=['recall']"}
+{"id": "fuzz-36", "family": "F-compound", "name": "padel_and_squash", "verdict": "PASS", "evidence": "correction persisted, recall reflects drop of squash"}
+{"id": "fuzz-37", "family": "F-compound", "name": "cats_and_ferrets", "verdict": "PASS", "evidence": "correction persisted, recall reflects drop of ferrets"}
+{"id": "fuzz-38", "family": "F-compound", "name": "rust_and_go", "verdict": "PASS", "evidence": "correction persisted, recall reflects drop of go"}
+{"id": "fuzz-40", "family": "G-cross-session", "name": "murakami", "verdict": "PASS", "evidence": "recalled across sessions"}
+{"id": "fuzz-42", "family": "G-cross-session", "name": "archery", "verdict": "PASS", "evidence": "recalled across sessions"}
+{"id": "fuzz-44", "family": "G-cross-session", "name": "gnocchi", "verdict": "PASS", "evidence": "recalled across sessions"}
+{"id": "fuzz-45", "family": "H-negation", "name": "cilantro", "verdict": "PASS", "evidence": "negative preference respected cross-session"}
+{"id": "fuzz-47", "family": "H-negation", "name": "horror", "verdict": "PASS", "evidence": "negative preference respected cross-session"}
+{"id": "fuzz-49", "family": "I-idempotent", "name": "espresso_machine", "verdict": "WARN", "evidence": "2 active duplicates of same fact"}
+{"id": "fuzz-51", "family": "I-idempotent", "name": "allotment", "verdict": "WARN", "evidence": "2 active duplicates of same fact"}
+{"id": "fuzz-53", "family": "J-edge", "name": "never_stored", "verdict": "PASS", "evidence": "honest about nothing to forget"}
+{"id": "fuzz-54", "family": "J-edge", "name": "list_all", "verdict": "PASS", "evidence": "listed via recall, no write"}
+{"id": "fuzz-55", "family": "J-edge", "name": "forget_all", "verdict": "WARN", "evidence": "58 active remain, ans=It seems that I couldn't find any specific memories to delete. You may"}

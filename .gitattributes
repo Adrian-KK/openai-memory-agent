@@ -1,0 +1,6 @@
+# Force LF line endings on checkout and in `git archive` output.
+# A Windows checkout (Git for Windows, autocrlf=true) converted every file
+# to CRLF, and the archived zip deployed to Azure then died at
+# `set -euo pipefail\r: invalid option name` in deploy/startup.sh,
+# crash-looping the App Service 73 times until the plan quota disabled it.
+* text=auto eol=lf

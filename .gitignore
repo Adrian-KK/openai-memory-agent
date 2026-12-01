@@ -1,0 +1,15 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.qdrant/
+.DS_Store
+!.env.example
+
+# generated benchmark output (commit real results explicitly with: git add -f)
+benchmark/results/*.json
+active_use_rows.jsonl
+
+# local demo persistence (server writes these in cwd)
+memory.json*

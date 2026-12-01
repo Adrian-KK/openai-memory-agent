@@ -1,0 +1,250 @@
+{
+  "personas": {
+    "user-a": {
+      "chat": [
+        {
+          "role": "user",
+          "text": "Hi! My name is Alice. I work as a software engineer at an early-stage AI startup.",
+          "tool_calls": [],
+          "usage": null
+        },
+        {
+          "role": "agent",
+          "text": "Hello Alice! I've made a note that you're a software engineer at an AI startup. Nice to meet you — feel free to tell me more and I'll keep track of what matters.",
+          "tool_calls": ["remember"],
+          "usage": { "calls": 2, "prompt_tokens": 240, "completion_tokens": 47, "total_tokens": 287 }
+        },
+        {
+          "role": "user",
+          "text": "I love hiking and trail running on weekends. It really clears my head.",
+          "tool_calls": [],
+          "usage": null
+        },
+        {
+          "role": "agent",
+          "text": "Wonderful — hiking and trail running are great ways to decompress. I've stored that preference and will keep it in mind when it's relevant.",
+          "tool_calls": ["remember"],
+          "usage": { "calls": 2, "prompt_tokens": 265, "completion_tokens": 48, "total_tokens": 313 }
+        },
+        {
+          "role": "user",
+          "text": "What do you know about me so far?",
+          "tool_calls": [],
+          "usage": null
+        },
+        {
+          "role": "agent",
+          "text": "Here's what I have on file: You're Alice, a software engineer at an AI startup, and you love hiking and trail running on weekends as a way to clear your head. Is there anything else you'd like me to remember?",
+          "tool_calls": ["recall"],
+          "usage": { "calls": 3, "prompt_tokens": 185, "completion_tokens": 51, "total_tokens": 236 }
+        }
+      ],
+      "memories": [
+        {
+          "id": "a1",
+          "text": "User's name is Alice; she works as a software engineer at an early-stage AI startup in Seattle",
+          "type": "identity",
+          "subject": "user",
+          "salience": 0.95,
+          "ts": "2024-01-10T09:12:00Z",
+          "last_accessed": "2024-01-14T16:30:00Z",
+          "access_count": 7,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a2",
+          "text": "Alice loves hiking and trail running on weekends; she uses outdoor activity to clear her head",
+          "type": "preference",
+          "subject": "lifestyle",
+          "salience": 0.80,
+          "ts": "2024-01-10T09:14:00Z",
+          "last_accessed": "2024-01-12T11:00:00Z",
+          "access_count": 4,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a3",
+          "text": "Alice is currently building an NLP microservice in Python for her startup's core product",
+          "type": "current_project",
+          "subject": "work",
+          "salience": 0.85,
+          "ts": "2024-01-11T14:20:00Z",
+          "last_accessed": "2024-01-13T10:15:00Z",
+          "access_count": 5,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a4",
+          "text": "Alice prefers Python for ML/data work and TypeScript for frontend development",
+          "type": "preference",
+          "subject": "work",
+          "salience": 0.70,
+          "ts": "2024-01-11T14:25:00Z",
+          "last_accessed": "2024-01-05T09:00:00Z",
+          "access_count": 3,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a5",
+          "text": "Alice uses VS Code with Vim keybindings as her primary development environment",
+          "type": "preference",
+          "subject": "work",
+          "salience": 0.55,
+          "ts": "2024-01-08T11:00:00Z",
+          "last_accessed": "2023-12-28T15:00:00Z",
+          "access_count": 1,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a6",
+          "text": "Alice lives in San Francisco",
+          "type": "fact",
+          "subject": "location",
+          "salience": 0.60,
+          "ts": "2024-01-09T10:00:00Z",
+          "last_accessed": "2024-01-09T10:00:00Z",
+          "access_count": 2,
+          "session_id": "demo",
+          "superseded_by": "a7",
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "a7",
+          "text": "Alice recently moved from San Francisco to Seattle for her startup role",
+          "type": "fact",
+          "subject": "location",
+          "salience": 0.75,
+          "ts": "2024-01-10T09:18:00Z",
+          "last_accessed": "2024-01-10T09:18:00Z",
+          "access_count": 2,
+          "session_id": "demo",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        }
+      ],
+      "dream_proposals": [
+        {
+          "id": "dp1",
+          "kind": "merge",
+          "target_ids": ["a2", "a4"],
+          "rationale": "Both memories capture Alice's personal preferences: one for outdoor activities, one for coding tools. Consolidating them reduces store fragmentation and creates a richer context entry.",
+          "merged_text": "Alice loves hiking and trail running to clear her head; for coding she prefers Python for ML/data work and TypeScript for frontend projects.",
+          "subject": "user",
+          "type": "preference",
+          "new_salience": 0.82
+        },
+        {
+          "id": "dp2",
+          "kind": "retire",
+          "target_ids": ["a5"],
+          "rationale": "Editor preference has low salience (0.55) and was accessed only once, over two weeks ago. This marginal detail rarely helps the agent and adds noise to retrieval.",
+          "merged_text": null,
+          "subject": "work",
+          "type": "preference",
+          "new_salience": 0.10
+        }
+      ]
+    },
+    "user-b": {
+      "chat": [
+        {
+          "role": "user",
+          "text": "Call me Bob. I'm a Product Manager at a fintech company.",
+          "tool_calls": [],
+          "usage": null
+        },
+        {
+          "role": "agent",
+          "text": "Got it, Bob — I've noted that you're a Product Manager at a fintech company. Tell me more whenever you like; I'll remember what matters.",
+          "tool_calls": ["remember"],
+          "usage": { "calls": 2, "prompt_tokens": 230, "completion_tokens": 38, "total_tokens": 268 }
+        },
+        {
+          "role": "user",
+          "text": "I'm leading the launch of our new payment dashboard. It goes live in Q2.",
+          "tool_calls": [],
+          "usage": null
+        },
+        {
+          "role": "agent",
+          "text": "Stored! I know you're leading the Q2 launch of a payment dashboard. I'll keep that project context front of mind when you bring it up.",
+          "tool_calls": ["remember"],
+          "usage": { "calls": 2, "prompt_tokens": 258, "completion_tokens": 42, "total_tokens": 300 }
+        }
+      ],
+      "memories": [
+        {
+          "id": "b1",
+          "text": "User goes by Bob; he is a Product Manager at a fintech company",
+          "type": "identity",
+          "subject": "user",
+          "salience": 0.90,
+          "ts": "2024-01-12T10:00:00Z",
+          "last_accessed": "2024-01-14T14:00:00Z",
+          "access_count": 5,
+          "session_id": "demo-b",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "b2",
+          "text": "Bob is leading the Q2 2024 launch of a new payment dashboard product",
+          "type": "current_project",
+          "subject": "work",
+          "salience": 0.80,
+          "ts": "2024-01-12T10:05:00Z",
+          "last_accessed": "2024-01-13T16:30:00Z",
+          "access_count": 3,
+          "session_id": "demo-b",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        },
+        {
+          "id": "b3",
+          "text": "Bob prefers async written communication (Slack, docs) over synchronous meetings when possible",
+          "type": "preference",
+          "subject": "work",
+          "salience": 0.65,
+          "ts": "2024-01-12T10:10:00Z",
+          "last_accessed": "2024-01-12T10:10:00Z",
+          "access_count": 1,
+          "session_id": "demo-b",
+          "superseded_by": null,
+          "source_model": "gpt-4o-mini",
+          "embed_model": "text-embedding-3-small"
+        }
+      ],
+      "dream_proposals": [
+        {
+          "id": "dp3",
+          "kind": "merge",
+          "target_ids": ["b2", "b3"],
+          "rationale": "Both memories relate to Bob's work context and communication style. Merging gives the agent one richer, more actionable entry covering project and preference together.",
+          "merged_text": "Bob is leading the Q2 2024 payment dashboard launch and prefers async written communication (Slack, docs) over synchronous meetings.",
+          "subject": "work",
+          "type": "work_context",
+          "new_salience": 0.78
+        }
+      ]
+    }
+  }
+}

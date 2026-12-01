@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Agent — Archive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2' y='2' width='16' height='16' rx='2' fill='%232c4a35'/%3E%3Crect x='5' y='7' width='10' height='2' fill='%23b87030'/%3E%3Crect x='5' y='11' width='7' height='2' fill='%23b87030'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="app-header">
+  <div class="brand">
+    <span class="brand-name" data-i18n="brandName">MEMORY AGENT</span>
+    <span class="brand-sub"  data-i18n="brandSub">ARCHIVE</span>
+  </div>
+
+  <div class="header-status">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="status-text" id="status-text" data-i18n="statusConnecting">Connecting…</span>
+  </div>
+
+  <div class="header-persona">
+    <label class="ctrl-label" for="persona-select" data-i18n="personaLabel">PERSONA</label>
+    <select id="persona-select">
+      <option value="user-a" data-i18n="personaA">User A</option>
+      <option value="user-b" data-i18n="personaB">User B</option>
+    </select>
+  </div>
+
+  <span class="header-sep"></span>
+
+  <span class="usage-text" id="usage-text">—</span>
+
+  <button class="hdr-btn" id="tour-btn" data-i18n="tourBtnLabel">[ TOUR ]</button>
+  <button class="hdr-btn" id="lang-btn">中文</button>
+</header>
+
+<main>
+  <!-- Left — Chat -->
+  <section id="chat-panel">
+    <div class="panel-head">
+      <span data-i18n="chatHeading">CONVERSATION</span>
+    </div>
+    <div id="chat-log" role="log" aria-live="polite"></div>
+    <form id="chat-form" autocomplete="off">
+      <div class="form-row">
+        <div class="form-field grow">
+          <label class="ctrl-label" for="chat-input" data-i18n="chatLabel">MESSAGE</label>
+          <input type="text" id="chat-input" data-i18n-ph="chatPlaceholder"
+                 placeholder="Tell it something to remember…" autofocus>
+        </div>
+        <div class="form-field narrow">
+          <label class="ctrl-label" for="session-id" data-i18n="sessionLabel">SESSION</label>
+          <input type="text" id="session-id" value="demo">
+        </div>
+        <div class="form-field narrow">
+          <label class="ctrl-label" for="token-budget" data-i18n="budgetLabel">TOKENS</label>
+          <input type="number" id="token-budget" value="1024" min="64" step="64">
+        </div>
+        <button type="submit" class="btn-primary" id="send-btn" data-i18n="sendLabel">SEND</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Right — Store + Dream -->
+  <section id="right-col">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn tab-active" id="tab-store" role="tab" data-i18n="tabStore">CARD CATALOG</button>
+      <button class="tab-btn"            id="tab-dream" role="tab" data-i18n="tabDream">DREAMING LOOP</button>
+    </div>
+
+    <!-- Store -->
+    <div id="store-panel" role="tabpanel">
+      <div class="store-bar">
+        <span class="mem-count" id="mem-count">—</span>
+        <div class="heat-legend" aria-label="Heatmap legend">
+          <span data-i18n="heatCold">Cold</span>
+          <span class="heat-swatch" role="img" aria-label="gradient cold to hot"></span>
+          <span data-i18n="heatHot">Hot</span>
+          <span class="heat-note" data-i18n="heatNote">(recent + frequent)</span>
+        </div>
+      </div>
+      <div id="mem-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-heat" aria-label="Heat"></th>
+              <th class="col-text"   data-i18n="colMemory">MEMORY</th>
+              <th class="col-type"   data-i18n="colType">TYPE</th>
+              <th class="col-sal"    data-i18n="colSalience">SALIENCE</th>
+              <th class="col-acc"    data-i18n="colAccesses">ACCESSES</th>
+              <th class="col-status" data-i18n="colStatus">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="mem-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dream -->
+    <div id="dream-panel" role="tabpanel" hidden>
+      <div class="dream-bar">
+        <button class="btn-secondary" id="dream-run"   data-i18n="dreamRunLabel">RUN DREAM CYCLE</button>
+        <button class="btn-primary"   id="dream-apply" disabled data-i18n="dreamApplyLabel">APPLY APPROVED</button>
+        <span class="reset-note" data-i18n="resetNote"></span>
+      </div>
+      <div id="proposals-box">
+        <p class="empty-note" data-i18n="noProposals">No proposals yet — press RUN DREAM CYCLE.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Tour overlay -->
+<div id="tour-overlay" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
+  <div class="tour-card">
+    <div class="tour-step-label" id="tour-step-label">STEP 1 OF 5</div>
+    <h2 class="tour-title" id="tour-title">Welcome</h2>
+    <p  class="tour-body"  id="tour-body">…</p>
+    <div class="tour-nav">
+      <button class="btn-secondary" id="tour-prev"  data-i18n="tourPrev">← PREV</button>
+      <button class="btn-secondary" id="tour-close" data-i18n="tourClose">CLOSE</button>
+      <button class="btn-primary"   id="tour-next"  data-i18n="tourNext">NEXT →</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
